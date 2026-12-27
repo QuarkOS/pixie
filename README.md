@@ -1,5 +1,38 @@
 # Pixie
 
+Text-to-pixel-art sprite models for 16×16 and native 32×32 sprites.
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![66M params](https://img.shields.io/badge/66M%20params-orange.svg)](MODEL_CARD.md)
+[![Python](https://img.shields.io/badge/Python-3776AB.svg?logo=python&logoColor=white)](train/pixie32/requirements.txt)
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C.svg?logo=pytorch&logoColor=white)](train/pixie32/requirements.txt)
+[![Hugging Face pixie-32](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-pixie--32-FFD21E)](https://huggingface.co/EmilioSchwaiger/pixie-32)
+[![Hugging Face pixie-16](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-pixie--16-FFD21E)](https://huggingface.co/EmilioSchwaiger/pixie-16)
+
+| | |
+| --- | --- |
+| Live demo | [Live demo — Pixie sprite chat](https://pixelart.emilioschwaiger.com) |
+| pixie-32 | [Model card](https://huggingface.co/EmilioSchwaiger/pixie-32) |
+| pixie-16 | [Model card](https://huggingface.co/EmilioSchwaiger/pixie-16) |
+| License | [Apache-2.0](LICENSE) |
+
+## Sample sprites
+
+These grids are raw outputs from the released checkpoints, generated with
+`python -m train.sample_pixie` (seed 0; sampler defaults: CFG 2.0, temperature
+0.8, top-k 32, 4 samples per prompt). Each sprite is upscaled 4× with
+nearest-neighbour. They are not ranked by the chat app's unreleased reward
+model.
+
+**pixie-16** (16×16). Rows, top to bottom: `red apple`, `blue teapot`,
+`red potion`, `iron helmet`.
+
+![pixie-16 sample grid: real model output, nearest-neighbour upscaled](docs/samples/pixie-16-grid.png)
+
+**pixie-32** (native 32×32). Rows, top to bottom: `red potion`, `iron helmet`.
+
+![pixie-32 sample grid: real model output, nearest-neighbour upscaled](docs/samples/pixie-32-grid.png)
+
 Pixie is a small autoregressive model that paints palette-indexed pixel-art
 game sprites from a short text prompt. This repository is the training code,
 the sheet-generation and extraction tools, the chat worker, and the web app.
